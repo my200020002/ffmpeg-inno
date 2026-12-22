@@ -1,0 +1,10 @@
+# update.py 生成与下载的产物（不入库）
+default.iss
+*.zip
+ffmpeg-*/
+
+# 本地编译输出
+installer/*.exe
+
+# Python
+__pycache__/
