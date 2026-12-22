@@ -5,6 +5,15 @@ from pathlib import Path
 
 import httpx
 
+# Windows 上 stdout/stderr 编码跟随系统区域设置（英文系统为 cp1252），
+# 中文输出会触发 UnicodeEncodeError（GitHub Actions 的 runner 即如此），这里强制改为 UTF-8
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and _stream.encoding and _stream.encoding.lower() not in ("utf-8", "utf8"):
+        try:
+            _stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+
 REPO = "GyanD/codexffmpeg"
 
 # 需要的构建类型（shared 构建带 avcodec 等 DLL，可供其他程序调用）。

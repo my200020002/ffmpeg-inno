@@ -30,6 +30,8 @@ jobs:
         id: ffmpeg
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 英文 Windows runner 上 Python 默认用 cp1252 编码输出，中文会崩，强制 UTF-8
+          PYTHONIOENCODING: utf-8
           # 版本号来源：手动触发时用输入框填的值；推送 tag 触发时用 tag 名（v 前缀可省略）
           FFMPEG_VERSION: ${{ github.event_name == 'push' && github.ref_name || github.event.inputs.version }}
         run: |
