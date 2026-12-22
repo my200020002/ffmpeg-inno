@@ -74,7 +74,9 @@ PrivilegesRequired=lowest
 ChangesEnvironment=yes
 
 [Languages]
-Name: chs; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+; 中文属于 Inno 的"非官方翻译"，官方安装包（含 CI 上 choco 装的）不带这个文件，
+; 因此随仓库分发 iss\ChineseSimplified.isl（取自 Inno Setup 6.7.1 官方源码仓库，与 CI 编译器版本一致）
+Name: chs; MessagesFile: "iss\ChineseSimplified.isl"
 
 [CustomMessages]
 chs.AddaPathMessage=在系统变量path中添加应用程序的路径（推荐）
